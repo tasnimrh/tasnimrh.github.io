@@ -27,7 +27,7 @@ export const track = [
 
 // The numbers strip. Each one is backed by a project or the resume.
 export const stats = [
-  { to: 125, dec: 0, pre: '£', suf: 'M+', label: 'multi-entity revenue portfolio reported each month at Informa', href: '#experience' },
+  { to: 120, dec: 0, pre: '£', suf: 'M+', label: 'multi-entity revenue portfolio reported each month at Informa', href: '#experience' },
   { to: 15, dec: 0, suf: '%', label: 'better forecast accuracy from budgets and three-year models', href: '#experience' },
   { to: 359699, dec: 0, suf: '', label: 'live social posts streamed through Kafka and Databricks in one evening', href: '/work/brand-pulse/' },
   { to: 13, dec: 0, suf: '/13', label: 'private-file reads caught at runtime in an AI skill a static scanner rated safe', href: '/work/skillguard/' },
@@ -46,7 +46,7 @@ export const experience: Job[] = [
         title: 'Team Lead and Solutions Architect',
         when: 'Sep 2026 – Present',
         points: [
-          'Leading a team of four building an AI-powered sales analytics solution for Novartis Pharma Canada: HCP segmentation, territory optimization and field activity insights in one dashboard.',
+          'Leading an AI-powered sales analytics proof of concept for Novartis Pharma Canada: customer segmentation, territory optimization and field activity insights in one dashboard.',
           'Designing the solution architecture across data, modelling and BI. Leading client meetings and owning the statement of work, scope and timelines.',
         ],
       },
@@ -61,16 +61,16 @@ export const experience: Job[] = [
         title: 'Finance Analyst',
         when: 'May 2024 – Sep 2025',
         points: [
-          'Owned month-end P&L and cash flow reporting for a £125M+ multi-entity revenue portfolio, ensuring statutory compliance.',
+          'Owned month-end P&L and cash flow reporting for a £120M+ multi-entity revenue portfolio, ensuring statutory compliance.',
           'Partnered with the CFO and 7+ cost centre heads to strengthen cost control and forecast accuracy.',
           'Built budgeting, forecasting and KPI tracking in SAP and TM1, improving reporting efficiency.',
         ],
       },
       {
-        title: 'Interim Business Controller',
+        title: 'Business Controller (Interim)',
         when: 'Sep 2023 – Apr 2024',
         points: [
-          'Directed end-to-end financial operations of a £30M business unit through a leadership transition.',
+          'Stepped up from graduate analyst within 13 months to run end-to-end finance for a £30M business unit through a leadership transition.',
           'Delivered a 3-day IFRS close across P&L, balance sheet and cash flow; enforced accrual, VAT and CAPEX policy.',
           'Developed budgets, 3-year strategic models and incentive frameworks, improving forecast accuracy by 15%.',
         ],
@@ -136,10 +136,11 @@ export const leadership = [
 
 export const capabilities = [
   { area: 'Modelling', items: ['Python', 'scikit-learn', 'pandas', 'NumPy', 'R', 'Statistics'] },
-  { area: 'Data', items: ['SQL', 'Spark', 'Kafka', 'Databricks'] },
+  { area: 'AI engineering', items: ['LLM APIs', 'AI agents', 'MCP', 'LangGraph', 'RAG'] },
+  { area: 'Data', items: ['SQL', 'Spark', 'Kafka', 'Databricks', 'Delta Lake'] },
   { area: 'BI and reporting', items: ['Power BI', 'Tableau', 'Advanced Excel'] },
   { area: 'Finance systems', items: ['SAP', 'TM1', 'Salesforce', 'Sage'] },
-  { area: 'Tooling', items: ['Docker', 'Git', 'Matplotlib', 'Seaborn'] },
+  { area: 'Tooling', items: ['Docker', 'Git', 'TypeScript', 'Matplotlib', 'Seaborn'] },
 ];
 
 export const certifications = [
@@ -150,17 +151,10 @@ export const certifications = [
 // Work in progress, shown under the case studies. No results are claimed until they exist.
 export const ongoing = [
   {
-    title: 'Origin: finding the change that caused a bug',
-    context: 'Atlassian Codegeist 2026 hackathon, Nov 2026 to present',
-    role: 'Solo builder: design, code and evaluation',
-    text: 'A Jira and Bitbucket app. When a bug fix is merged, it traces the fixed lines back through the code history to the pull request that introduced the bug, then suggests the affected releases and any maintained branches still missing the fix. Nothing is written to Jira until a person confirms. Accuracy will be measured against a published dataset of developer-labelled bug origins.',
-    stack: ['Atlassian Forge', 'Jira', 'Bitbucket'],
-  },
-  {
     title: 'Sales analytics for Novartis Pharma Canada',
     context: 'McGill capstone with Novartis, Sep 2026 to present',
-    role: 'Team lead and solutions architect, team of four',
-    text: 'An AI-powered sales analytics solution: HCP segmentation, territory optimization and field activity insights in one decision-ready dashboard. I own the solution architecture, the client meetings and the statement of work.',
+    role: 'Team lead and solutions architect',
+    text: 'An AI-powered sales analytics solution: customer segmentation, territory optimization and field activity insights in one decision-ready dashboard. I own the solution architecture, the client meetings and the statement of work.',
     stack: [] as string[],
   },
 ];
