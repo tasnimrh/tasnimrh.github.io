@@ -37,73 +37,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'olist-late-delivery',
-    title: 'Late-delivery risk at order approval',
-    context: 'Olist e-commerce, McGill Enterprise Data Science',
-    when: 'Fall 2026',
-    role: 'Model tuning, ensembles and final evaluation, team of seven',
-    summary:
-      'A late order earns 2.2 stars; an on-time one, 4.3. This model ranks orders by late-arrival risk at approval, so a small operations team reviews the right orders before the customer is let down.',
-    metrics: [
-      { v: '36.1%', l: 'of late orders caught at a 10% review budget' },
-      { v: '6.8', l: 'reviews per late order caught, against 24 at random' },
-      { v: '85,371', l: 'orders, time-ordered validation' },
-    ],
-    stack: ['Python', 'scikit-learn', 'pandas'],
-    question: 'If operations can only review a few orders a day, which ones should they review?',
-    lede: 'A model that flags e-commerce orders likely to arrive after the promised date, using only what is known when the order is approved. I owned the tuning, the ensemble tests and the final evaluation on the held-out test set.',
-    facts: [
-      { label: 'My part', value: 'Tuning, ensembles and the final test-set evaluation, on a team of seven' },
-      { label: 'Context', value: 'McGill INSY 674 Enterprise Data Science, Fall 2026' },
-      { label: 'Data', value: '85,371 delivered orders from Olist, a Brazilian marketplace, 2017 to 2018' },
-      { label: 'Stack', value: 'Python, pandas, scikit-learn' },
-    ],
-    problem: [
-      'Between January 2017 and July 2018, 7.0% of delivered Olist orders arrived after the promised date. Late orders averaged 2.21 stars, against 4.28 for orders that arrived on time.',
-      'The goal was to flag risky orders when they are approved, early enough for someone to act, instead of finding out from a bad review.',
-    ],
-    myPart: [
-      'Ran 90 randomized-search trials across three model families (40 logistic regression, 20 random forest, 30 gradient boosting), treating data-preparation choices such as rare-category grouping and class weighting as parameters to tune.',
-      'Found that purchase month was hurting the model. With only 15 months of history, it recorded which period was bad rather than true seasonality: February was 3.0% late in 2017 and 14.1% in 2018. Removing it improved the model more than all of the tuning.',
-      'Tested four voting ensembles against a selection rule fixed in advance: a more complex model replaces logistic regression only if it wins on 4 of 5 folds by more than one standard error. None passed; the best one tied.',
-      'Locked the final model, then opened the test set once: April to July 2018, 21,333 orders. Compared it with a random baseline and a two-feature baseline, using a paired bootstrap to check whether the gains were real.',
-    ],
-    results: [
-      'Reviewing the riskiest 10% of orders catches 316 of the 876 late ones in the test period (36.1%). Random review catches 10.2%; a two-feature baseline, 33.6%.',
-      'The final model beats both baselines on every metric: PR-AUC of 0.126 against 0.109 for the two-feature baseline, a gain of 0.017 (95% CI 0.006 to 0.027).',
-      'In operations terms: at the 10% budget, the team reviews 6.8 orders for every late order it catches, against 24 under random review. Reviewing pays off whenever preventing one late delivery is worth more than about seven reviews.',
-      'The selected model is also the simplest candidate: a tuned logistic regression that trains in about a second and whose coefficients an operations team can read.',
-    ],
-    limits: [
-      'Most of the signal comes from two facts: the length of the delivery promise and the destination state. At the 10% budget, the gain over the two-feature baseline is 2.5 points with a 95% interval of -0.4 to 4.8, so it may be noise.',
-      'Lateness arrives in system-wide waves that the model cannot anticipate.',
-      'After the first test run, the team agreed to leave a gap between training and test data, matching cross-validation. It lowered the score slightly. Both runs are kept in the notebook.',
-    ],
-    links: [
-      { label: 'My notebook', href: 'https://github.com/JustJay7/olist-late-delivery/blob/main/notebooks/05_fine_tune.ipynb' },
-      { label: 'Team repository', href: 'https://github.com/JustJay7/olist-late-delivery' },
-    ],
-    media: [
-      {
-        kind: 'image',
-        src: '/media/olist-budget-curves.webp',
-        w: 1400,
-        h: 492,
-        alt: 'Precision-recall curve and recall at each review budget on the test set',
-        caption: 'From my notebook: precision-recall, and the share of late orders caught at each review budget, on the test set.',
-      },
-      {
-        kind: 'image',
-        src: '/media/olist-heatmap.webp',
-        w: 1332,
-        h: 744,
-        alt: 'Heatmap of late rate by seller-to-customer distance and promised delivery window',
-        caption: 'From the team’s analysis: long distance with a short promise is the riskiest combination.',
-      },
-    ],
-    visual: 'budget',
-  },
-  {
     slug: 'origin',
     title: 'Origin: from a fixed bug to every release it reached',
     context: 'Atlassian Codegeist 2026',
@@ -247,6 +180,73 @@ export const projects: Project[] = [
         { k: 'Offset-tracked batch', v: '~2 min', s: 'always ends', tone: 'ok' },
       ],
     },
+  },
+  {
+    slug: 'olist-late-delivery',
+    title: 'Late-delivery risk at order approval',
+    context: 'Olist e-commerce, McGill Enterprise Data Science',
+    when: 'Fall 2026',
+    role: 'Model tuning, ensembles and final evaluation, team of seven',
+    summary:
+      'A late order earns 2.2 stars; an on-time one, 4.3. This model ranks orders by late-arrival risk at approval, so a small operations team reviews the right orders before the customer is let down.',
+    metrics: [
+      { v: '36.1%', l: 'of late orders caught at a 10% review budget' },
+      { v: '6.8', l: 'reviews per late order caught, against 24 at random' },
+      { v: '85,371', l: 'orders, time-ordered validation' },
+    ],
+    stack: ['Python', 'scikit-learn', 'pandas'],
+    question: 'If operations can only review a few orders a day, which ones should they review?',
+    lede: 'A model that flags e-commerce orders likely to arrive after the promised date, using only what is known when the order is approved. I owned the tuning, the ensemble tests and the final evaluation on the held-out test set.',
+    facts: [
+      { label: 'My part', value: 'Tuning, ensembles and the final test-set evaluation, on a team of seven' },
+      { label: 'Context', value: 'McGill INSY 674 Enterprise Data Science, Fall 2026' },
+      { label: 'Data', value: '85,371 delivered orders from Olist, a Brazilian marketplace, 2017 to 2018' },
+      { label: 'Stack', value: 'Python, pandas, scikit-learn' },
+    ],
+    problem: [
+      'Between January 2017 and July 2018, 7.0% of delivered Olist orders arrived after the promised date. Late orders averaged 2.21 stars, against 4.28 for orders that arrived on time.',
+      'The goal was to flag risky orders when they are approved, early enough for someone to act, instead of finding out from a bad review.',
+    ],
+    myPart: [
+      'Ran 90 randomized-search trials across three model families (40 logistic regression, 20 random forest, 30 gradient boosting), treating data-preparation choices such as rare-category grouping and class weighting as parameters to tune.',
+      'Found that purchase month was hurting the model. With only 15 months of history, it recorded which period was bad rather than true seasonality: February was 3.0% late in 2017 and 14.1% in 2018. Removing it improved the model more than all of the tuning.',
+      'Tested four voting ensembles against a selection rule fixed in advance: a more complex model replaces logistic regression only if it wins on 4 of 5 folds by more than one standard error. None passed; the best one tied.',
+      'Locked the final model, then opened the test set once: April to July 2018, 21,333 orders. Compared it with a random baseline and a two-feature baseline, using a paired bootstrap to check whether the gains were real.',
+    ],
+    results: [
+      'Reviewing the riskiest 10% of orders catches 316 of the 876 late ones in the test period (36.1%). Random review catches 10.2%; a two-feature baseline, 33.6%.',
+      'The final model beats both baselines on every metric: PR-AUC of 0.126 against 0.109 for the two-feature baseline, a gain of 0.017 (95% CI 0.006 to 0.027).',
+      'In operations terms: at the 10% budget, the team reviews 6.8 orders for every late order it catches, against 24 under random review. Reviewing pays off whenever preventing one late delivery is worth more than about seven reviews.',
+      'The selected model is also the simplest candidate: a tuned logistic regression that trains in about a second and whose coefficients an operations team can read.',
+    ],
+    limits: [
+      'Most of the signal comes from two facts: the length of the delivery promise and the destination state. At the 10% budget, the gain over the two-feature baseline is 2.5 points with a 95% interval of -0.4 to 4.8, so it may be noise.',
+      'Lateness arrives in system-wide waves that the model cannot anticipate.',
+      'After the first test run, the team agreed to leave a gap between training and test data, matching cross-validation. It lowered the score slightly. Both runs are kept in the notebook.',
+    ],
+    links: [
+      { label: 'My notebook', href: 'https://github.com/JustJay7/olist-late-delivery/blob/main/notebooks/05_fine_tune.ipynb' },
+      { label: 'Team repository', href: 'https://github.com/JustJay7/olist-late-delivery' },
+    ],
+    media: [
+      {
+        kind: 'image',
+        src: '/media/olist-budget-curves.webp',
+        w: 1400,
+        h: 492,
+        alt: 'Precision-recall curve and recall at each review budget on the test set',
+        caption: 'From my notebook: precision-recall, and the share of late orders caught at each review budget, on the test set.',
+      },
+      {
+        kind: 'image',
+        src: '/media/olist-heatmap.webp',
+        w: 1332,
+        h: 744,
+        alt: 'Heatmap of late rate by seller-to-customer distance and promised delivery window',
+        caption: 'From the team’s analysis: long distance with a short promise is the riskiest combination.',
+      },
+    ],
+    visual: 'budget',
   },
   {
     slug: 'skillguard',
