@@ -151,13 +151,20 @@ export const certifications = [
   { name: 'AWS Cloud Practitioner Essentials', by: 'Amazon Web Services', when: 'Oct 2026' },
 ];
 
-// Work in progress, shown under the case studies. No results are claimed until they exist.
+// Work in progress, shown under the case studies. Only checked facts are stated.
 export const ongoing = [
+  {
+    title: 'Price Check: comparing hospital prices',
+    context: 'Cognizant Open Agentic Web Challenge, Dec 2026 to present',
+    role: 'Solo',
+    text: 'A network of AI agents that compares what US hospitals charge for the same procedure, using the price files they must publish by law. It covers cash prices at 674 hospitals so far, and a visitor’s insurance details stay in the browser.',
+    stack: ['JavaScript', 'AI agents'] as string[],
+  },
   {
     title: 'Sales analytics for Novartis Pharma Canada',
     context: 'McGill capstone with Novartis, Sep 2026 to present',
     role: 'Team lead and solutions architect',
-    text: 'An AI-powered sales analytics solution: customer segmentation, territory optimization and field activity insights in one decision-ready dashboard. I own the solution architecture, the client meetings and the statement of work.',
+    text: 'A sales analytics proof of concept. I own the solution architecture, the client meetings and the statement of work.',
     stack: [] as string[],
   },
 ];
