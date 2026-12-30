@@ -4,9 +4,11 @@ Portfolio site for Tasnim Hassan. Built with Astro, deployed to GitHub Pages by 
 
 ## Updating it
 
-- Profile, experience, education, leadership and certifications: `src/data/site.ts`
+- Name, contact links and search description: `src/data/site.ts`
+- Work experience, education and coursework: `src/data/career.ts`
+- Home page text, leadership, tools and certifications: `src/pages/index.astro`
+- The moving picture: `src/scripts/home.js` (hospital prices in `src/data/hospital-prices.json`)
 - Case studies: `src/data/projects.ts`
-- Photo: add a square `public/tasnim.jpg` and set `photo: '/tasnim.jpg'` in `src/data/site.ts`
 - Resume: replace `public/Tasnim_Hassan_Resume.pdf` (keep the phone number off the public copy)
 
 The review-budget chart reads `src/data/olist-curve.json`, recomputed from the locked final model in notebook 05 of the Olist project.

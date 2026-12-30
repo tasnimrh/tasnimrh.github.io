@@ -1,7 +1,5 @@
 ---
-import '@fontsource-variable/geist/wght.css';
-import '@fontsource-variable/geist-mono/wght.css';
-import '@fontsource/instrument-serif/400.css';
+import Head from '../components/Head.astro';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -10,66 +8,25 @@ interface Props {
   description?: string;
 }
 
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
-
-// Tells search engines who this page is about and which profiles belong to the same person.
-const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  url: Astro.site,
-  email: `mailto:${site.email}`,
-  image: new URL(site.photo, Astro.site),
-  sameAs: [site.linkedin, site.github],
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'McGill University' },
-    { '@type': 'CollegeOrUniversity', name: 'De Montfort University' },
-  ],
-};
+const { title, description } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#060708" />
-    <meta name="color-scheme" content="dark" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <Head title={title} description={description} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="grain" aria-hidden="true"></div>
     <header class="site-head">
       <div class="wrap">
-        <a class="home" href="/" aria-label={`${site.name}, home`}>
-          <span class="mark" aria-hidden="true">TH</span>
-          <span>{site.name}</span>
-        </a>
+        <a class="home" href="/">{site.name}</a>
         <nav aria-label="Main">
-          <a href="/#work">Projects</a>
-          <a class="hide-s" href="/#experience">Experience</a>
-          <a class="hide-s" href="/#contact">Contact</a>
-          <a class="nav-cta" href={site.resume}>Resume <span aria-hidden="true">↗</span></a>
+          <a class="hide-s" href="/#origin">Projects</a>
+          <a class="hide-s" href="/#career">Experience</a>
+          <a class="hide-s" href="/#about">Contact</a>
+          <a class="nav-cta" href={site.resume}>Resume</a>
         </nav>
       </div>
       <div class="progress" aria-hidden="true"></div>
@@ -140,32 +97,7 @@ const person = {
         });
       }
 
-      // 3. Section labels resolve from scrambled glyphs (350 ms).
-      const glyphs = '01<>/_#%=+*';
-      const sio = new IntersectionObserver(
-        (es) => es.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const el = e.target as HTMLElement;
-          sio.unobserve(el);
-          const final = el.dataset.text!;
-          const t0 = performance.now();
-          const step = (now: number) => {
-            const k = Math.min(1, (now - t0) / 350);
-            const n = Math.floor(final.length * k);
-            el.textContent = final.slice(0, n) + [...final.slice(n)].map((c) => (c === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0])).join('');
-            if (k < 1) requestAnimationFrame(step);
-            else el.textContent = final;
-          };
-          requestAnimationFrame(step);
-        }),
-        { threshold: 1 },
-      );
-      if (!calm) document.querySelectorAll<HTMLElement>('[data-scramble]').forEach((el) => {
-        el.dataset.text = el.textContent ?? '';
-        sio.observe(el);
-      });
-
-      // 4. Pointer spotlight on cards.
+      // 3. Pointer spotlight on cards.
       document.querySelectorAll<HTMLElement>('.spot').forEach((el) => {
         el.addEventListener('pointermove', (ev) => {
           const r = el.getBoundingClientRect();
@@ -174,7 +106,7 @@ const person = {
         });
       });
 
-      // 5. Reading progress and the experience line fill, both tied to scroll.
+      // 4. Reading progress and the experience line fill, both tied to scroll.
       const bar = document.querySelector<HTMLElement>('.progress');
       const tl = document.querySelector<HTMLElement>('.timeline');
       let ticking = false;
@@ -196,7 +128,7 @@ const person = {
       }, { passive: true });
       onScroll();
 
-      // 6. Project clips play only while on screen.
+      // 5. Project clips play only while on screen.
       const clips = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
       if (calm) clips.forEach((v) => (v.controls = true));
       else {
