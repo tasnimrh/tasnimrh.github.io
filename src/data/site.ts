@@ -118,12 +118,12 @@ export const education = [
     org: 'McGill University, Desautels Faculty of Management',
     degree: 'Master of Management in Analytics',
     when: '2026 – 2027',
-    detail: 'GPA 4.0/4.0. Entrance Scholarship. Enterprise data science, AI and deep learning, multivariate statistics.',
+    detail: 'GPA 4.0/4.0. Entrance Scholarship. Enterprise data science, machine learning in production, AI and deep learning, text analytics, databases and distributed systems, multivariate statistics, decision analytics.',
   },
   {
     org: 'De Montfort University',
     degree: 'BA (Hons) Business Management and Finance',
-    when: '2018 – 2021',
+    when: '',
     detail: "First-Class Honours, top of cohort in major. Dean's List. DMU International Scholarship. Teaching assistant.",
   },
 ];
@@ -132,6 +132,7 @@ export const leadership = [
   { org: 'McGill Case Competition Association', role: 'Vice President, Finance', when: '2026 – Present' },
   { org: 'Thinkr Consulting', role: 'Consultant, OsteoVie engagement', when: '2026 – Present' },
   { org: 'Desautels Graduate Women’s Association', role: 'MMA Representative', when: '2026 – Present' },
+  { org: 'Enactus UK', role: 'Project Manager', when: '' },
 ];
 
 export const capabilities = [
