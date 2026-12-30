@@ -144,6 +144,8 @@ export const capabilities = [
 ];
 
 export const certifications = [
+  { name: 'Machine Learning Specialization', by: 'Stanford and DeepLearning.AI', when: 'Nov 2026' },
+  { name: 'Generative AI Fundamentals', by: 'Databricks', when: 'Nov 2026' },
   { name: 'Databricks Fundamentals', by: 'Databricks', when: 'Oct 2026' },
   { name: 'AWS Cloud Practitioner Essentials', by: 'Amazon Web Services', when: 'Oct 2026' },
 ];
