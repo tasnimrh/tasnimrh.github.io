@@ -17,7 +17,7 @@ import { career } from '../data/career';
 <section class="ch" id="top"><div>
 <div class="intro"><div class="say"><h1>Tasnim Hassan</h1>
 <h2>I used to report the numbers. <span>Now I build the models that predict them.</span></h2>
-<p>Data science and AI, backed by nearly four years in London finance.</p><p class="seek">Seeking data science and AI roles in Canada from August 2027. <span style="white-space:nowrap">No sponsorship needed.</span></p><div class="row"><a class="btn pri" href="#origin">See my projects</a><a class="btn" href="#career">See my experience</a></div></div>
+<p>Data science and AI, backed by nearly four years in London finance.</p><p class="seek">Seeking data science, data engineering and AI roles in Canada from August 2027, especially in fintech and digital transformation. <span style="white-space:nowrap">No sponsorship needed.</span></p><div class="row"><a class="btn pri" href="#origin">See my projects</a><a class="btn" href="#career">See my experience</a></div></div>
 <div class="look"><div id="stage"></div><a id="cap" href="#price"><b>Price Check</b> What 674 hospitals charge for the same care.</a><div id="dots" role="group" aria-label="Choose what the picture shows"><button aria-label="Price Check"></button><button aria-label="Origin"></button><button aria-label="Brand Pulse"></button><button aria-label="Late deliveries"></button><button aria-label="Finance"></button><button aria-label="Forecasting"></button></div></div></div>
 <nav class="facts" aria-label="At a glance">
 <a class="g" href="#career"><b data-to="120" data-a="£" data-z="M+">£120M+</b><span>revenue portfolio I reported on</span></a>
@@ -26,8 +26,7 @@ import { career } from '../data/career';
 <a href="#edu"><b>McGill</b><span>Master’s in analytics, GPA&nbsp;4.0</span></a>
 </nav>
 </div></section>
-<section id="skills" class="solid"><h2>Skills and certifications</h2>
-<div class="kit"><div><h3>Data and AI</h3><ul class="pts"><li>Python, SQL, R</li><li>PyTorch, scikit-learn</li><li>MLflow, Prefect</li><li>LLM APIs, LangGraph, RAG</li><li>AI agents, MCP</li></ul></div><div><h3>Platforms</h3><ul class="pts"><li>Spark, Kafka</li><li>Databricks, Delta Lake</li><li>Docker, Git</li><li>TypeScript, JavaScript</li></ul></div><div><h3>Finance and reporting</h3><ul class="pts"><li>SAP, TM1</li><li>Power BI, Tableau</li><li>Advanced Excel</li></ul></div><div><h3>Certifications</h3><ul class="pts"><li>Machine Learning Specialization, Stanford and DeepLearning.AI</li><li>Databricks Fundamentals</li><li>Databricks Generative AI Fundamentals</li><li>AWS Cloud Practitioner Essentials</li><li>Agile with Atlassian Jira</li></ul></div></div></section>
+<section id="skills" class="solid" aria-label="Skills and certifications"><div class="sk"><h2>Data and AI</h2><ul class="tags"><li>Python</li><li>SQL</li><li>R</li><li>PyTorch</li><li>scikit-learn</li><li>MLflow</li><li>Prefect</li><li>LLM APIs</li><li>LangGraph</li><li>RAG</li><li>AI agents</li><li>MCP</li></ul></div><div class="sk"><h2>Platforms</h2><ul class="tags"><li>Spark</li><li>Kafka</li><li>Databricks</li><li>Delta Lake</li><li>Docker</li><li>Git</li><li>TypeScript</li><li>JavaScript</li></ul></div><div class="sk"><h2>Finance</h2><ul class="tags"><li>SAP</li><li>TM1</li><li>Power BI</li><li>Tableau</li><li>Advanced Excel</li></ul></div><div class="sk"><h2>Certifications</h2><ul class="tags"><li>Machine Learning Specialization, Stanford and DeepLearning.AI</li><li>Databricks Fundamentals</li><li>Databricks Generative AI Fundamentals</li><li>AWS Cloud Practitioner Essentials</li><li>Agile with Atlassian Jira</li></ul></div></section>
 <section class="ch" id="origin"><div>
 <p class="tag">Project: Origin</p>
 <h2>When a bug is fixed, who still has it?</h2>
@@ -70,7 +69,7 @@ import { career } from '../data/career';
 <h2>From London finance to leading a client project in AI and analytics.</h2>
 <div id="roles">
 {career.map((e) => (
-  <article class:list={['role', { t: e.study }]} data-light={e.light} id={e.courses ? 'edu' : undefined}>
+  <article class:list={['role', { t: e.study }]} data-light={e.light} id={e.courses && e.when ? 'edu' : undefined}>
     <header><h3>{e.title}</h3>{e.when && <small>{e.when}</small>}</header>
     <p>{e.org}</p>
     {e.figures && <dl class="fig">{e.figures.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
@@ -110,7 +109,7 @@ import { career } from '../data/career';
 <div popover id="how-orders" class="pop" role="dialog" aria-labelledby="ht-orders"><button class="x" popovertarget="how-orders" popovertargetaction="hide" aria-label="Close">Close</button><h2 id="ht-orders">What I did on the model</h2><dl class="meta"><div><dt>My role</dt><dd>Model tuning, testing and training pipeline, team of seven</dd></div><div><dt>When</dt><dd>Fall 2026, McGill</dd></div><div><dt>The problem</dt><dd>Late orders earn 2.2 stars. Orders on time earn 4.3</dd></div><div><dt>Known limit</dt><dd>Delays that hit the whole country at once are hard to predict</dd></div><div><dt>The 36%</dt><dd>Measured once on 21,333 unseen orders. Earlier validation rounds averaged 23.7%</dd></div><div><dt>The picture</dt><dd>1,600 of those unseen orders</dd></div></dl><ul class="pts"><li>Ran <b>90 tuning trials</b> across three model families, then tested four combined models</li><li>Found that purchase month misled the model. Removing it helped <b>more than all the tuning</b></li><li>Kept the <b>simplest model</b>, because nothing more complex beat it by a clear margin</li><li>Built the training pipeline behind the team’s <b>automatic retraining</b>, using Prefect</li></ul><dl class="nums"><div><dt>orders behind the model, scored at the moment of approval</dt><dd class="mint">85,371</dd></div></dl><div class="row"><a class="btn" href="/work/olist-late-delivery/">Full case study</a></div></div>
 <div popover id="how-skill" class="pop" role="dialog" aria-labelledby="ht-skill"><button class="x" popovertarget="how-skill" popovertargetaction="hide" aria-label="Close">Close</button><h2 id="ht-skill">How SkillGuard works</h2><dl class="meta"><div><dt>My role</dt><dd>Co-builder: cost control and model comparison, team of two</dd></div><div><dt>When</dt><dd>October 2026, Nebius x NVIDIA hackathon</dd></div><div><dt>The problem</dt><dd>Scanners read code. They cannot see what it does when it runs</dd></div></dl><ul class="pts"><li>Runs each skill in a sandbox and records what it really does</li><li>Lets a person make the final decision</li><li>I kept spending down with <b>hard budget limits</b></li></ul><dl class="nums"><div><dt>model calls for under $0.50</dt><dd class="mint">821</dd></div></dl><div class="row"><a class="btn" href="/work/skillguard/">Full case study</a></div></div>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">Tasnim in 60 seconds</h2><ul>
-<li><b>Target:</b> data science, data engineering, technology consulting and fintech roles, from August 2027</li>
+<li><b>Target:</b> data science, data engineering and AI roles in Canada from August 2027, especially in fintech, digital transformation and technology consulting</li>
 <li><b>Work status:</b> no sponsorship needed in Canada</li>
 <li><b>Builds:</b> streaming pipelines, risk models and AI agents, each tested on real data</li>
 <li><b>Now:</b> Master of Management in Analytics, McGill, GPA 4.0</li>

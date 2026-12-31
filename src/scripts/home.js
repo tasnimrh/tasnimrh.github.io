@@ -144,7 +144,7 @@ const size=()=>{W=innerWidth;HH=innerHeight;cv.width=W*D();cv.height=HH*D();g.vi
 addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=1-e.clientY/HH*2;tx=mx;ty=my});document.addEventListener('pointerleave',()=>{mx=my=9;tx=ty=0});
 addEventListener('pointerdown',e=>{if(was<.25||e.target.closest('a,button,input,label,dialog,#about,#more'))return;ck=[e.clientX/W*2-1,1-e.clientY/HH*2,now];if(was<.5)S.inj=now});
 let FT=0;const phase=()=>{const y=scrollY,a=W>900?.95:.66,b=W>900?.85:.60,at=i=>clamp((y-secs[i].offsetTop+HH*a)/(HH*b),0,1),e=FT*FT*(3-2*FT);if(at(8)>0)return 6+e+(2-e)*at(8);if(at(6)>0)return 5+(1+e)*at(6);for(let i=5;i>0;i--)if(at(i)>0)return i-1+at(i);return 0};
-const MORE=$('more'),ABOUT=$('about'),k5=k=>k===0?1:k===5?.006:.006;
+const SKILLS=$('skills'),MORE=$('more'),ABOUT=$('about'),k5=k=>k===0?1:k===5?.006:.006;
 // the opening picture: one project at a time, in the order of SHOW; a dot under it picks one, the caption goes to it
 const SHOW=[['price','Price Check','What 674 hospitals charge for the same care.',3,-.1,.80],['origin','Origin','An AI agent that traces a bug to every release it reached.',1,.16,.10],['pulse','Brand Pulse','359,699 live posts read in one evening, bots filtered out.',2,.10,.05],['orders','Late deliveries','36% of late orders caught by checking only 10%.',4,.55,.42],['pnl','Finance','A £30M business unit, with the books closed in 3 days.',6,.30,.14],['pnl','Forecasting','Budgets and forecasts made 15% more accurate.',7,.22,.08]],
  STAGE=$('stage'),CAP=$('cap'),DOTS=[...document.querySelectorAll('#dots button')],G={a:0,b:0,m:0,t:0,auto:!calm};
@@ -170,7 +170,7 @@ function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/
  if(P>4.3&&P<5.7){let bi=0,bd=1e9;RE.forEach((x,i)=>{const q=x.getBoundingClientRect(),d=Math.abs(q.top+q.height*.4-HH*(wide?.46:.62));if(d<bd){bd=d;bi=i}});if(bi!==ron){ron=bi;RE.forEach((x,i)=>x.toggleAttribute('data-on',i===bi));S.sel=+RE[bi].dataset.light}}
  const ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},topOf=el=>el.getBoundingClientRect().top/HH,first=k=>secs[k].querySelector('.tag,h2,h1');
  let want=1;if(!wide){want=k5(i)+(1-k5(i))*ss(.2,.52,topOf(first(i)));want=m(want,1)}
- {const c=Math.max(ss(.95,.45,topOf(MORE))*ss(.0,.5,MORE.getBoundingClientRect().bottom/HH),ss(1,.5,topOf(ABOUT)));want*=1-.94*c}
+ {const c=Math.max(ss(.95,.45,topOf(MORE))*ss(.0,.5,MORE.getBoundingClientRect().bottom/HH),ss(1,.5,topOf(ABOUT)),ss(.85,.55,topOf(SKILLS))*ss(.08,.34,SKILLS.getBoundingClientRect().bottom/HH));want*=1-.94*c}
  g.uniform1f(u.dim,want);HEAD.classList.toggle('past',H1.getBoundingClientRect().bottom<40);g.uniform1f(u.low,wide?-2:m(i?-.02:-2,-.02));minis(P,want,wide,asp,dt);
  g.uniform1f(u.T,(calm?20:0)+now*(calm?.15:1));g.uniform1f(u.P,Math.min(P,8));S.selA+=(S.sel-S.selA)*e;g.uniform1f(u.sel,S.selA);PM.forEach((x,i)=>PM[i]+=(PMT[i]-x)*e);g.uniform3f(u.pm,...PM);g.uniform1f(u.lim,wide?clamp(P,0,1)*(1-clamp(P-7,0,1)):0);PB.forEach((x,i)=>{x[0]+=(PT0[i][0]-x[0])*e;x[1]+=(PT0[i][1]-x[1])*e});g.uniform2fv(u.pb,PB.flat());g.uniform1f(u.inj,(calm?20+S.inj*.15:S.inj));g.uniform1f(u.flt,S.filter);g.uniform1f(u.tr,calm?-99:S.trace);g.uniform1f(u.bud,S.bud);g.uniform1f(u.mu,S.mu);g.uniform1f(u.sg,S.sg);g.uniform1f(u.asp,asp);g.uniform1f(u.H,cv.height);g.uniform2f(u.M,mx,my);g.uniform2f(u.off,...off);g.uniform2f(u.rot,...ro);g.uniform1f(u.sc,sc);g.uniform3f(u.clk,ck[0],ck[1],now-ck[2]);
  g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.POINTS,0,N);
