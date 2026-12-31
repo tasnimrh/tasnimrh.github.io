@@ -5,7 +5,7 @@ export type Entry = { light: number; title: string; org: string; when: string; p
 
 export const career: Entry[] = [
   {
-    "light": 5,
+    "light": 6,
     "title": "Team Lead and Solutions Architect",
     "org": "Novartis Pharma Canada, McGill capstone",
     "when": "Sep 2026 to present",
@@ -17,7 +17,7 @@ export const career: Entry[] = [
     "study": true
   },
   {
-    "light": 4,
+    "light": 5,
     "title": "Finance Analyst",
     "org": "Informa PLC, London",
     "when": "May 2024 to Sep 2025",
@@ -38,7 +38,7 @@ export const career: Entry[] = [
     ]
   },
   {
-    "light": 3,
+    "light": 4,
     "title": "Business Controller (Interim)",
     "org": "Informa PLC, London",
     "when": "Sep 2023 to Apr 2024",
@@ -63,7 +63,7 @@ export const career: Entry[] = [
     ]
   },
   {
-    "light": 2,
+    "light": 3,
     "title": "Graduate Finance Analyst",
     "org": "Informa PLC, London",
     "when": "Aug 2022 to Aug 2023",
@@ -73,7 +73,7 @@ export const career: Entry[] = [
     ]
   },
   {
-    "light": 1,
+    "light": 2,
     "title": "Finance Associate",
     "org": "Assembly Global (Stagwell), London",
     "when": "Jan 2022 to Jul 2022",
@@ -84,7 +84,7 @@ export const career: Entry[] = [
     ]
   },
   {
-    "light": 0,
+    "light": 1,
     "title": "Consulting Summer Intern",
     "org": "KPMG UK, London",
     "when": "Jun 2021 to Aug 2021",
@@ -94,7 +94,7 @@ export const career: Entry[] = [
     ]
   },
   {
-    "light": 5,
+    "light": 6,
     "title": "Master of Management in Analytics",
     "org": "McGill University, Desautels",
     "when": "2026 to 2027",
@@ -130,7 +130,7 @@ export const career: Entry[] = [
     ]
   },
   {
-    "light": -9,
+    "light": 0,
     "title": "BA (Hons) Business Management and Finance",
     "org": "De Montfort University, UK",
     "when": "",
