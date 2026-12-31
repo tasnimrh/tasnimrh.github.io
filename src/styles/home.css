@@ -252,6 +252,28 @@ h2,#top h2,.pop h2,dialog h2{font-size:var(--head)}
 .sk .tags li{padding:4px 11px;border-color:var(--line);line-height:1.4}
 @media(min-width:901px){#skills{padding:20px var(--pad) 0}}
 @media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
+/* the name: smaller and lighter than before, its first stroke on the same edge as the lines under it */
+:root{--name:min(9.6vw,42px)}
+#top h1{margin-left:-.022em;letter-spacing:-.005em;line-height:1.05}
+#top .say{gap:14px}
+#top .say .row{margin-top:10px}
+@media(min-width:901px){:root{--name:46px}}
+@media(min-width:1200px){:root{--name:54px}}
+@media(min-width:1700px){:root{--name:64px}}
+/* one even space between sections, at every size */
+@media(min-width:901px){.ch{min-height:0!important;scroll-margin-top:72px}
+.ch>div{position:static;min-height:0;padding:7svh 0!important}
+#top>div:first-child{min-height:100svh;padding:0 0 34px!important}
+#career>div{padding:7svh 0 4svh!important}
+.role{padding:20px 0 22px}
+.role:last-child{padding-bottom:0}
+#more{padding-top:4svh!important}
+#about{padding-top:56px!important}}
+@media(max-width:900px){.ch>div{padding:50svh 0 9svh!important}
+#top>div:first-child{padding:0 0 24px!important}
+#pnl>div{padding-bottom:6svh!important}
+#about{padding-top:48px!important}
+.role:last-child{padding-bottom:0}}
 /* click-open project details */
 .pop{pointer-events:auto;position:fixed;inset:0;margin:auto;width:min(720px,calc(100vw - 32px));height:fit-content;max-height:88svh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:18px;background:#0d1013;color:var(--ink);padding:clamp(22px,3vw,36px)}
 .pop:popover-open{display:grid;gap:20px}
