@@ -291,7 +291,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: 'Demo video (2:44)', href: 'https://youtu.be/eZ9NVyEEMAI' },
-      { label: 'Code on GitHub', href: 'https://github.com/JustJay7/skillguard' },
+      { label: 'Code on GitHub', href: 'https://github.com/tasnimrh/skillguard' },
     ],
     media: [
       {
