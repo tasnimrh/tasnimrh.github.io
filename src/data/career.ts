@@ -135,8 +135,23 @@ export const career: Entry[] = [
     "org": "De Montfort University, UK",
     "when": "",
     "points": [
-      "<b>First-Class Honours</b>, top of cohort in major, Dean’s List"
+      "<b>First-Class Honours</b>, top of cohort in major, Dean’s List",
+      "<b>Highest mark in the cohort</b> in Statistics and Probability Theory",
+      "<b>Teaching Assistant</b> for Corporate Finance and Organisational Management",
+      "<b>President</b>, Finance and Business Club"
     ],
-    "study": true
+    "study": true,
+    "courses": [
+      {
+        "group": "Selected courses",
+        "names": [
+          "Econometrics",
+          "Financial Econometrics",
+          "Statistics and Probability Theory",
+          "Risk Management",
+          "Working Capital Management"
+        ]
+      }
+    ]
   }
 ];

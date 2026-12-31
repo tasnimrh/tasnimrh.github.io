@@ -244,11 +244,14 @@ h2,#top h2,.pop h2,dialog h2{font-size:var(--head)}
 @media(min-width:901px) and (max-height:740px){:root{--gap:13px}
 .ch>div{padding:66px 0 22px}}
 .ch>div>.pts li::before{background:var(--mint)}
-#skills{padding:48px max(5vw,16px) 8px;scroll-margin-top:64px}
-#skills h2{font-size:calc(var(--head)*.82)}
-@media(min-width:901px){#skills{padding:56px var(--pad) 40px}}
-@media(max-width:480px){#skills .kit{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
-#skills .kit>div:last-child{grid-column:1/-1}}
+#skills{padding:28px max(5vw,16px) 0;scroll-margin-top:72px}
+.sk{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px 16px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.sk h2{font-size:var(--text);font-weight:400;letter-spacing:0;color:var(--mint)}
+.sk:nth-child(3) h2{color:var(--sun)}
+.sk .tags{gap:6px}
+.sk .tags li{padding:4px 11px;border-color:var(--line);line-height:1.4}
+@media(min-width:901px){#skills{padding:20px var(--pad) 0}}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
 /* click-open project details */
 .pop{pointer-events:auto;position:fixed;inset:0;margin:auto;width:min(720px,calc(100vw - 32px));height:fit-content;max-height:88svh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:18px;background:#0d1013;color:var(--ink);padding:clamp(22px,3vw,36px)}
 .pop:popover-open{display:grid;gap:20px}
