@@ -23,6 +23,7 @@ function pl(){const a=+$('rv1').value,b=+$('cs').value,R=100*(1+a/100),C=57*(1+a
  $('ro').textContent=sg(a)+'%';$('co').textContent=sg(b)+'%';$('eb').textContent=(E<0?'\u2212':'')+Math.abs(E).toFixed(1);$('mg').textContent=(E<0?'\u2212':'')+Math.abs(E/R*100).toFixed(0)+'%';const d=Math.round((E/14-1)*100);$('ch').textContent=sg(d)+'%';$('eb').className=$('ch').className=E>=14?'mint':'rose';if(!d)$('ch').className='';
  [[0,R],[G,R],[0,G],[E,G],[0,E]].forEach((x,i)=>{PT0[i][0]=x[0]/100;PT0[i][1]=x[1]/100})}
 $('rv1').oninput=$('cs').oninput=pl;pl();$('mu').oninput=$('sg').oninput=fin;$('bud').oninput=ord;fin();ord();
+S.fin=0;const PN=[...document.querySelectorAll('.pane')],FB=[...document.querySelectorAll('[data-fin]')];function tab(k){S.fin=k;PN.forEach((x,i)=>x.toggleAttribute('data-off',i!==k));FB.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))}FB.forEach((b,i)=>b.onclick=()=>tab(i));tab(0);
 const PS=[[449, 3830, 606], [513, 5349, 600], [866, 3671, 257]],PM=[1,0,0],PMT=[1,0,0];function prc(k){PMT.fill(0);PMT[k]=1;$('pa').textContent='$'+PS[k][0].toLocaleString('en-CA');$('pb').textContent='$'+PS[k][1].toLocaleString('en-CA');$('pc').textContent=PS[k][2];document.querySelectorAll('[data-pr]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pr===k))}document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>prc(+b.dataset.pr));prc(0);
 $('trace').onclick=()=>{S.trace=now};
 $('filter').onclick=()=>{S.filterT=S.filterT?0:1;const on=!!S.filterT;$('filter').setAttribute('aria-pressed',on);$('filter').textContent='Bot filter: '+(on?'on':'off');$('pn').textContent=on?'1,521':'1,824';$('pn').className=on?'mint':'rose';$('pl').textContent=on?'real brand mentions':'mentions, bots included'};
@@ -135,36 +136,36 @@ for(let i=0;i<N;i++){if(rnd()<.3){const d=rnd()*tl;let a=0,z=sg0.length-1;while(
 [R,F,O,B,L,HP,HV].forEach((d,i)=>{g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,d,g.STATIC_DRAW);g.enableVertexAttribArray(i);g.vertexAttribPointer(i,i===4?2:i===6?3:4,g.FLOAT,false,0,0)});
 g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.clearColor(.0235,.0275,.0314,1);
 // labels that sit on the picture
-const LB=[[5,'KPMG',[-.98,-.62,0]],[5,'Assembly',[-.61,-.05,0]],[5,'Informa PLC',[.13,.33,0]],[5,'McGill',[.8,.78,0]],[5,'Finance',[-.95,-.12,0]],[5,'Technology',[.3,-.42,0]],[1,'Cause, 2019',[-1,.2,0]],[1,'22 releases',[-.1,.5,0]],[1,'Fix, 2026',[.78,.54,0]],[1,'Branch 3.8, still exposed',[.72,-.62,0]],...BR.map((b,i)=>[2,b[0],[[-.50,-.55],[.15,.05],[.10,-.56],[.55,-.27],[.57,.25],[.50,-.70],[.92,.05],[.90,-.45]][i].concat(0)]),[3,'California',[-.93,-.36,.12]],[3,'Texas',[-.06,-.36,.5]],[3,'New York',[.86,-.36,-.2]],[4,'Highest risk',[0,-.56,.95]],[4,'Lowest risk',[0,.42,-1]],...['Sales','Cost of sales','Gross profit','Running costs','Profit'].map((x,i)=>[6,x,[-.84+i*.42,0,0]]),[7,'Today',[-1,-.12,0]],[7,'good',[1.03,0,0]],[7,'middle',[1.03,0,0]],[7,'bad',[1.03,0,0]]];
+const LB=[[5,'KPMG',[-.98,-.62,0]],[5,'Assembly',[-.63,.09,0]],[5,'Informa PLC',[.13,.33,0]],[5,'McGill',[.8,.78,0]],[5,'Finance',[-.95,-.12,0]],[5,'Technology',[.3,-.42,0]],[1,'Cause, 2019',[-1,.2,0]],[1,'22 releases',[-.1,.5,0]],[1,'Fix, 2026',[.78,.54,0]],[1,'Branch 3.8, still exposed',[.72,-.62,0]],...BR.map((b,i)=>[2,b[0],[[-.50,-.55],[.15,.05],[.10,-.56],[.55,-.27],[.57,.25],[.50,-.70],[.92,.05],[.90,-.45]][i].concat(0)]),[3,'California',[-.93,-.36,.12]],[3,'Texas',[-.06,-.36,.5]],[3,'New York',[.86,-.36,-.2]],[4,'Highest risk',[0,-.56,.95]],[4,'Lowest risk',[0,.42,-1]],...['Sales','Cost of sales','Gross profit','Running costs','Profit'].map((x,i)=>[6,x,[-.84+i*.42,0,0]]),[7,'Today',[-1,-.12,0]],[7,'good',[1.03,0,0]],[7,'middle',[1.03,0,0]],[7,'bad',[1.03,0,0]]];
 $('labels').innerHTML=LB.map(x=>`<span>${x[1]}</span>`).join('');const LE=[...$('labels').children];LB.forEach((x,k)=>{const c={California:'place',Texas:'place','New York':'place'}[x[1]];if(c)LE[k].className=c});const NIL=0,qi=LB.length-3,bi=LB.length-9;
-const UP=[0,0,.03,.03,.12,.1,.1,.08,0],BIG=[1,.96,.89,.97,.88,.93,.90,.93,1],WIDE=[1,1,1.05,1.07,.96,.98,.97,.90,1],ROT=[[0,0],[.18,.12],[.10,.05],[-.1,.82],[.62,.42],[.16,.06],[.34,.16],[.3,.12],[0,0]],secs=['top','origin','pulse','price','orders','career','pnl','forecast','about'].map($);
+const UP=[0,0,.03,.03,.12,.1,.1,.08,0],BIG=[1,.96,.89,.97,.88,.93,.90,.93,1],WIDE=[1,1,1.05,1.07,.96,.98,.97,.90,1],ROT=[[0,0],[.18,.12],[.10,.05],[-.1,.82],[.62,.42],[.16,.06],[.34,.16],[.3,.12],[0,0]],secs=['top','origin','pulse','price','orders','career','pnl','pnl','about'].map($);
 let W=0,HH=0,mx=9,my=9,tx=0,ty=0,rx=0,ry=0,ck=[9,9,-99],last=0,was=-1;const D=()=>Math.min(devicePixelRatio||1,2);
 const size=()=>{W=innerWidth;HH=innerHeight;cv.width=W*D();cv.height=HH*D();g.viewport(0,0,cv.width,cv.height)};addEventListener('resize',size);size();
 addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=1-e.clientY/HH*2;tx=mx;ty=my});document.addEventListener('pointerleave',()=>{mx=my=9;tx=ty=0});
 addEventListener('pointerdown',e=>{if(was<.25||e.target.closest('a,button,input,label,dialog,#about,#more'))return;ck=[e.clientX/W*2-1,1-e.clientY/HH*2,now];if(was<.5)S.inj=now});
-const phase=()=>{const y=scrollY;for(let i=8;i>0;i--){const t=secs[i].offsetTop;const a=W>900?.95:.66,b=W>900?.85:.60;if(y>t-HH*a)return i-1+clamp((y-t+HH*a)/(HH*b),0,1)}return 0};
+let FT=0;const phase=()=>{const y=scrollY,a=W>900?.95:.66,b=W>900?.85:.60,at=i=>clamp((y-secs[i].offsetTop+HH*a)/(HH*b),0,1),e=FT*FT*(3-2*FT);if(at(8)>0)return 6+e+(2-e)*at(8);if(at(6)>0)return 5+(1+e)*at(6);for(let i=5;i>0;i--)if(at(i)>0)return i-1+at(i);return 0};
 const MORE=$('more'),ABOUT=$('about'),k5=k=>k===0?1:k===5?.006:.006;
 // the opening picture: one project at a time, in the order of SHOW; a dot under it picks one, the caption goes to it
-const SHOW=[['price','Price Check','What 674 hospitals charge for the same care.',3,-.1,.80],['origin','Origin','An AI agent that traces a bug to every release it reached.',1,.16,.10],['pulse','Brand Pulse','359,699 live posts read in one evening, bots filtered out.',2,.10,.05],['orders','Late deliveries','36% of late orders caught by checking only 10%.',4,.55,.42],['pnl','Finance','A £30M business unit, with the books closed in 3 days.',6,.30,.14],['forecast','Forecasting','Budgets and forecasts made 15% more accurate.',7,.22,.08]],
+const SHOW=[['price','Price Check','What 674 hospitals charge for the same care.',3,-.1,.80],['origin','Origin','An AI agent that traces a bug to every release it reached.',1,.16,.10],['pulse','Brand Pulse','359,699 live posts read in one evening, bots filtered out.',2,.10,.05],['orders','Late deliveries','36% of late orders caught by checking only 10%.',4,.55,.42],['pnl','Finance','A £30M business unit, with the books closed in 3 days.',6,.30,.14],['pnl','Forecasting','Budgets and forecasts made 15% more accurate.',7,.22,.08]],
  STAGE=$('stage'),CAP=$('cap'),DOTS=[...document.querySelectorAll('#dots button')],G={a:0,b:0,m:0,t:0,auto:!calm};
 function show(k){if(k===G.b)return;if(G.m>.5||G.m===0)G.a=G.b;G.b=k;G.m=calm?1:.0001;G.t=0;caption()}
 function caption(){const x=SHOW[G.b];CAP.href='#'+x[0];CAP.className=G.b>3?'g':'';CAP.innerHTML='<b>'+x[1]+'</b> '+x[2];CAP.animate&&!calm&&CAP.animate([{opacity:0},{opacity:1}],{duration:900,easing:'ease-out'});DOTS.forEach((d,i)=>d.setAttribute('aria-pressed',i===G.b))}
-DOTS.forEach((d,i)=>d.onclick=()=>{G.auto=false;show(i)});caption();
+DOTS.forEach((d,i)=>d.onclick=()=>{G.auto=false;show(i)});caption();CAP.onclick=()=>{if(G.b>3)tab(G.b-4)};
 function minis(P,want,wide,asp,dt){
  if(P<.4&&G.auto&&!STAGE.matches(':hover')&&(G.t+=dt)>5.5)show((G.b+1)%SHOW.length);
  if(G.m>0){G.m=Math.min(1,G.m+dt/2.2);if(G.m===1){G.a=G.b;G.m=0}}
  const b=STAGE.getBoundingClientRect(),h=Math.min(b.width*.40,b.height*.57),cx=b.left+b.width/2,cy=b.top+b.height/2,sw=calm?0:Math.sin(now*.35)*.12+(mx<2?(mx-(cx/W*2-1))*.22:0),A=SHOW[G.a],B=SHOW[G.b];
  g.uniform3f(u.mp,(cx/W*2-1)*asp,1-2*cy/HH,h/(HH/2));g.uniform3f(u.mq,A[3],B[3],G.m);g.uniform4f(u.mr,A[4]+sw,A[5],B[4]+sw,B[5]);STAGE.parentNode.style.opacity=clamp(1.15-P*2.4,0,1)}
 const HEAD=document.querySelector('body>header'),H1=document.querySelector('h1');
-const PAGE=()=>Math.min(W*.9,W<1700?1200:1360),COL=()=>PAGE()*.435,FIT=[1,.96,.98,1.02,.87,.90,.96,.90,1];
+const PAGE=()=>Math.min(W*.9,W<1700?1200:1360),COL=()=>PAGE()*.435,FIT=[1,0.9463,0.9687,1.036,0.8667,0.8815,1.007,0.8901,1],WX=[0,-0.051,0.004,-0.008,0.057,-0.009,-0.035,0.03,0],WY=[0,0.007,0,0.07,0.173,-0.043,0.036,0.019,0],NW=[1,2.076,2.006,1.901,2.264,2.223,1.946,2.214,1],NH=[1,0.9419,1.196,1.136,1.227,1.195,1.258,1.186,1],VX=[0,-0.1099,0.01123,-0.02064,0.1212,-0.0183,-0.0779,0.07743,0],VY=[0,0.01473,-0.005075,0.1386,0.3912,-0.0977,0.0743,-0.00911,0],UN=k=>Math.min(Math.min(W*.84,560)/NW[k],HH*.30/NH[k]);
 function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000);last=ms;if(document.hidden)return;now+=dt;
- const P=phase(),i=Math.min(Math.floor(P),8),q=P-i,wide=W>900,asp=W/HH,m=(a,b)=>a+(b-a)*q,A=ROT[i],Z=ROT[Math.min(i+1,8)];
+ FT=calm?S.fin:clamp(FT+Math.sign(S.fin-FT)*Math.min(Math.abs(S.fin-FT),dt/1.1),0,1);const P=phase(),i=Math.min(Math.floor(P),8),q=P-i,wide=W>900,asp=W/HH,m=(a,b)=>a+(b-a)*q,A=ROT[i],Z=ROT[Math.min(i+1,8)];
  if((was<.5&&P>=.5)||(was>1.5&&P<=1.5))S.trace=now;was=P;
  const e=1-Math.exp(-dt*5);rx+=(tx-rx)*e;ry+=(ty-ry)*e;S.filter+=(S.filterT-S.filter)*e;S.mu+=(S.muT-S.mu)*e;S.sg+=(S.sgT-S.sg)*e;
- const sway=calm?0:Math.sin(now*.25)*.08,ro=[m(A[0],Z[0])*1+sway*Math.min(1,P*1.5)+rx*(P<1?.05+.31*P:.36),m(A[1],Z[1])-ry*(P<1?.03+.13*P:.16)],last8=i>=8,
+ const sway=calm?0:Math.sin(now*.25)*.08,ro=[m(A[0],Z[0])*1+sway*Math.min(1,P*1.5)+rx*(P<1?.05+.11*P:.16),m(A[1],Z[1])-ry*(P<1?.03+.05*P:.08)],last8=i>=8,
   // size and place: the opening runs past both edges of the window; every other picture fills its side
-  size1=k=>k===0||k===8?1:wide?Math.min(COL()*.98,HH*.72)/HH*FIT[k]:Math.min(.64,asp*.84)*BIG[k],
-  px=k=>!wide||k===0||k===8?0:(PAGE()-COL())/W,py=k=>k===0||k===8?0:wide?0:k===3?.55:.49,
+  size1=k=>k===0||k===8?1:wide?Math.min(COL()*.98,HH*.72)/HH*FIT[k]:UN(k)*2/HH,
+  px=k=>k===0||k===8?0:wide?(PAGE()-COL()-2*WX[k]*COL())/W:-2*VX[k]*UN(k)/W,py=k=>k===0||k===8?0:wide?(2*WY[k]*COL()-44)/HH:.52-76/HH+2*VY[k]*UN(k)/HH,
   n1=Math.min(i+1,8),sc=m(size1(i),size1(n1)),off=[m(px(i),px(n1)),m(py(i),py(n1))];
  if(P>4.3&&P<5.7){let bi=0,bd=1e9;RE.forEach((x,i)=>{const q=x.getBoundingClientRect(),d=Math.abs(q.top+q.height*.4-HH*(wide?.46:.62));if(d<bd){bd=d;bi=i}});if(bi!==ron){ron=bi;RE.forEach((x,i)=>x.toggleAttribute('data-on',i===bi));S.sel=+RE[bi].dataset.light}}
  const ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},topOf=el=>el.getBoundingClientRect().top/HH,first=k=>secs[k].querySelector('.tag,h2,h1');
@@ -174,7 +175,7 @@ function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/
  g.uniform1f(u.T,(calm?20:0)+now*(calm?.15:1));g.uniform1f(u.P,Math.min(P,8));S.selA+=(S.sel-S.selA)*e;g.uniform1f(u.sel,S.selA);PM.forEach((x,i)=>PM[i]+=(PMT[i]-x)*e);g.uniform3f(u.pm,...PM);g.uniform1f(u.lim,wide?clamp(P,0,1)*(1-clamp(P-7,0,1)):0);PB.forEach((x,i)=>{x[0]+=(PT0[i][0]-x[0])*e;x[1]+=(PT0[i][1]-x[1])*e});g.uniform2fv(u.pb,PB.flat());g.uniform1f(u.inj,(calm?20+S.inj*.15:S.inj));g.uniform1f(u.flt,S.filter);g.uniform1f(u.tr,calm?-99:S.trace);g.uniform1f(u.bud,S.bud);g.uniform1f(u.mu,S.mu);g.uniform1f(u.sg,S.sg);g.uniform1f(u.asp,asp);g.uniform1f(u.H,cv.height);g.uniform2f(u.M,mx,my);g.uniform2f(u.off,...off);g.uniform2f(u.rot,...ro);g.uniform1f(u.sc,sc);g.uniform3f(u.clk,ck[0],ck[1],now-ck[2]);
  g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.POINTS,0,N);
  [1.2816,0,-1.2816].forEach((z,k)=>{const v=Math.exp((S.mu-S.sg**2/2)*3+z*S.sg*1.732);LB[qi+k][2][1]=clamp((v-1)*.62-.28,-.95,1.25)});
- PB.forEach((x,i)=>{LB[bi+i][2][1]=Math.max(x[0],x[1])*1.12-.58+.1+(W>900?0:(i%2)*.14)});
+ PB.forEach((x,i)=>{LB[bi+i][2][1]=Math.max(x[0],x[1])*1.12-.58+.1+(i===4?.07:0)+(W>900?0:(i%2)*.12)});
  const ho=Math.round(P),op=clamp(1-Math.abs(P-ho)*5,0,1)*(P>7.6?0:1);
  LB.forEach(([f,,v],k)=>{const el=LE[k];if(f!==ho||!op||(!wide&&f===4)){el.style.opacity=0;return}let[x,y,z]=v;const cy=Math.cos(ro[0]),sy=Math.sin(ro[0]),cx=Math.cos(ro[1]),sx=Math.sin(ro[1]);let X=cy*x+sy*z,Zz=-sy*x+cy*z;const Y=cx*y-sx*Zz;Zz=sx*y+cx*Zz;const w=3.4/(3.4-Zz),px=((X*sc*w/asp+off[0])+1)/2*W,py=(1-(Y*sc*w+off[1]))/2*HH,r=k>=qi;
   const lw=el.offsetWidth,L0=r?px+4:px-lw/2;el.style.opacity=op*want;el.style.transform=`translate(${clamp(L0,8,W-lw-8)}px,${py-8}px)`});

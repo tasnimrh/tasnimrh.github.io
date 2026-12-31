@@ -105,29 +105,24 @@ export const career: Entry[] = [
     "study": true,
     "courses": [
       {
-        "group": "Data science and AI",
+        "group": "Selected courses",
         "names": [
-          "Enterprise Data Science",
           "Enterprise Machine Learning in Production",
           "AI and Deep Learning",
-          "Text Analytics",
-          "Data Mining and Visualization"
+          "Enterprise Data Science",
+          "Database and Distributed Systems",
+          "Analytics and Solution Consulting Practicum"
         ]
       },
       {
-        "group": "Data, statistics and decisions",
+        "group": "8 more courses",
         "names": [
-          "Database and Distributed Systems",
+          "Text Analytics",
+          "Data Mining and Visualization",
+          "Decision Analytics",
           "Multivariate Statistical Analysis",
           "Mathematical and Statistical Foundations",
-          "Decision Analytics",
-          "Coding Foundations"
-        ]
-      },
-      {
-        "group": "Consulting and leadership",
-        "names": [
-          "Analytics and Solution Consulting Practicum",
+          "Coding Foundations",
           "Managing Data Analytics Teams",
           "Ethical Leadership and Leading Change"
         ]
