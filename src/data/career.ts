@@ -43,21 +43,17 @@ export const career: Entry[] = [
     "org": "Informa PLC, London",
     "when": "Sep 2023 to Apr 2024",
     "points": [
-      "Directed end-to-end finance through a leadership transition, within <b>13 months</b> of joining",
+      "Directed finance for an entire business unit through a leadership transition, within <b>13 months</b> of joining",
       "Closed P&amp;L, balance sheet and cash flow under IFRS, and enforced accrual, VAT and capex policy",
       "Built new budgets, <b>3-year strategic models</b> and incentive frameworks"
     ],
     "figures": [
       {
-        "value": "£30M",
-        "label": "business unit"
-      },
-      {
         "value": "3 days",
         "label": "to close the books"
       },
       {
-        "value": "15%",
+        "value": "30%",
         "label": "better forecast accuracy"
       }
     ]
