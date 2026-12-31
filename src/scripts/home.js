@@ -109,7 +109,7 @@ void main(){
  vec2 e=(s-M)*vec2(asp,1.);float g=length(e),k=exp(-g*g*26.)*smoothstep(.4,1.,P);s+=normalize(e+1e-5)/vec2(asp,1.)*k*.06;
  vec2 e2=(s-clk.xy)*vec2(asp,1.);float g2=length(e2),wv=exp(-pow((g2-clk.z*1.5)*9.,2.))*exp(-clk.z*2.2);s+=normalize(e2+1e-5)/vec2(asp,1.)*wv*.13;
  gl_Position=vec4(s,0.,1.);gl_PointSize=max(1.,H*.0031*sqrt(sc/.7)*w*z*(1.+k*.9+wv));
- c=vec4(mix(ca,vec3(1.),k*.35+wv*.4),mix(1.,.05+.95*smoothstep(-.42,.10,s.x+(h(r.z*63.)-.5)*.34),lim)*mix(1.,smoothstep(low-.30,low+.12,s.y+(h(r.z*63.)-.5)*.22),step(-1.5,low))*dim*min(1.,a*1.25)*mix(.65,1.15,smoothstep(.75,1.35,w)));
+ c=vec4(mix(ca,vec3(1.),k*.35+wv*.4),mix(1.,.05+.95*smoothstep(-.44,-.06,s.x+(h(r.z*63.)-.5)*.30),lim)*mix(1.,smoothstep(low-.30,low+.12,s.y+(h(r.z*63.)-.5)*.22),step(-1.5,low))*dim*min(1.,a*1.25)*mix(.65,1.15,smoothstep(.75,1.35,w)));
 }`,FS=`#version 300 es
 precision mediump float;in vec4 c;out vec4 x;void main(){float d=length(gl_PointCoord-.5);float a=c.a*(1.-smoothstep(.28,.5,d));if(a<.01)discard;x=vec4(c.rgb*a,a);}`;
 const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(x));return x};
@@ -156,14 +156,15 @@ function minis(P,want,wide,asp,dt){
  const b=STAGE.getBoundingClientRect(),h=Math.min(b.width*.40,b.height*.57),cx=b.left+b.width/2,cy=b.top+b.height/2,sw=calm?0:Math.sin(now*.35)*.12+(mx<2?(mx-(cx/W*2-1))*.22:0),A=SHOW[G.a],B=SHOW[G.b];
  g.uniform3f(u.mp,(cx/W*2-1)*asp,1-2*cy/HH,h/(HH/2));g.uniform3f(u.mq,A[3],B[3],G.m);g.uniform4f(u.mr,A[4]+sw,A[5],B[4]+sw,B[5]);STAGE.parentNode.style.opacity=clamp(1.15-P*2.4,0,1)}
 const HEAD=document.querySelector('body>header'),H1=document.querySelector('h1');
+const PAGE=()=>Math.min(W*.9,W<1700?1200:1360),COL=()=>PAGE()*.435,FIT=[1,.96,.98,1.02,.87,.90,.96,.90,1];
 function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000);last=ms;if(document.hidden)return;now+=dt;
  const P=phase(),i=Math.min(Math.floor(P),8),q=P-i,wide=W>900,asp=W/HH,m=(a,b)=>a+(b-a)*q,A=ROT[i],Z=ROT[Math.min(i+1,8)];
  if((was<.5&&P>=.5)||(was>1.5&&P<=1.5))S.trace=now;was=P;
  const e=1-Math.exp(-dt*5);rx+=(tx-rx)*e;ry+=(ty-ry)*e;S.filter+=(S.filterT-S.filter)*e;S.mu+=(S.muT-S.mu)*e;S.sg+=(S.sgT-S.sg)*e;
  const sway=calm?0:Math.sin(now*.25)*.08,ro=[m(A[0],Z[0])*1+sway*Math.min(1,P*1.5)+rx*(P<1?.05+.31*P:.36),m(A[1],Z[1])-ry*(P<1?.03+.13*P:.16)],last8=i>=8,
   // size and place: the opening runs past both edges of the window; every other picture fills its side
-  size1=k=>k===0||k===8?1:wide?Math.min(.95,asp*.51)*BIG[k]*WIDE[k]:Math.min(.64,asp*.84)*BIG[k],
-  px=k=>!wide||k===0||k===8?0:.43,py=k=>k===0||k===8?0:wide?0:k===3?.55:.49,
+  size1=k=>k===0||k===8?1:wide?Math.min(COL()*.98,HH*.72)/HH*FIT[k]:Math.min(.64,asp*.84)*BIG[k],
+  px=k=>!wide||k===0||k===8?0:(PAGE()-COL())/W,py=k=>k===0||k===8?0:wide?0:k===3?.55:.49,
   n1=Math.min(i+1,8),sc=m(size1(i),size1(n1)),off=[m(px(i),px(n1)),m(py(i),py(n1))];
  if(P>4.3&&P<5.7){let bi=0,bd=1e9;RE.forEach((x,i)=>{const q=x.getBoundingClientRect(),d=Math.abs(q.top+q.height*.4-HH*(wide?.46:.62));if(d<bd){bd=d;bi=i}});if(bi!==ron){ron=bi;RE.forEach((x,i)=>x.toggleAttribute('data-on',i===bi));S.sel=+RE[bi].dataset.light}}
  const ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},topOf=el=>el.getBoundingClientRect().top/HH,first=k=>secs[k].querySelector('.tag,h2,h1');
