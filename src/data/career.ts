@@ -1,36 +1,72 @@
 // Work experience and education, newest first. The home page lists every point.
 // `light` is the bead that glows on the strand while the entry is on screen (0 KPMG ... 5 McGill, -9 none).
 // Points may contain <b> for emphasis.
-export type Entry = { light: number; title: string; org: string; when: string; points: string[]; study?: boolean; courses?: { group: string; names: string[] }[] };
+export type Entry = { light: number; title: string; org: string; when: string; points: string[]; study?: boolean; figures?: { value: string; label: string }[]; courses?: { group: string; names: string[] }[] };
 
 export const career: Entry[] = [
+  {
+    "light": 5,
+    "title": "Team Lead and Solutions Architect",
+    "org": "Novartis Pharma Canada, McGill capstone",
+    "when": "Sep 2026 to present",
+    "points": [
+      "Lead a sales analytics proof of concept for a <b>global pharmaceutical client</b>",
+      "Own the solution architecture, the scope and the statement of work",
+      "Run client meetings as the <b>single point of contact</b>"
+    ],
+    "study": true
+  },
   {
     "light": 4,
     "title": "Finance Analyst",
     "org": "Informa PLC, London",
-    "when": "2024 to 2025",
+    "when": "May 2024 to Sep 2025",
     "points": [
-      "Owned month-end P&amp;L and cash flow reporting for a <b>£120M+</b> multi-entity revenue portfolio",
-      "Partnered with the <b>CFO and 7+ cost centre heads</b> on cost control and forecast accuracy",
-      "Built budgeting, forecasting and KPI tracking in SAP and TM1"
+      "Owned month-end <b>P&amp;L and cash flow reporting</b> across multiple entities",
+      "Partnered with the <b>CFO</b> on cost control and forecast accuracy",
+      "Built budgeting, forecasting and KPI tracking in <b>SAP and TM1</b>"
+    ],
+    "figures": [
+      {
+        "value": "£120M+",
+        "label": "revenue portfolio"
+      },
+      {
+        "value": "7+",
+        "label": "cost centre heads"
+      }
     ]
   },
   {
     "light": 3,
     "title": "Business Controller (Interim)",
     "org": "Informa PLC, London",
-    "when": "2023 to 2024",
+    "when": "Sep 2023 to Apr 2024",
     "points": [
-      "Stepped up from graduate analyst within <b>13 months</b> to run finance for a <b>£30M</b> business unit",
-      "Delivered a <b>3-day</b> IFRS close across P&amp;L, balance sheet and cash flow; enforced accrual, VAT and capex policy",
-      "Improved forecast accuracy by <b>15%</b> with new budgets, 3-year strategic models and incentive frameworks"
+      "Directed end-to-end finance through a leadership transition, within <b>13 months</b> of joining",
+      "Closed P&amp;L, balance sheet and cash flow under IFRS, and enforced accrual, VAT and capex policy",
+      "Built new budgets, <b>3-year strategic models</b> and incentive frameworks"
+    ],
+    "figures": [
+      {
+        "value": "£30M",
+        "label": "business unit"
+      },
+      {
+        "value": "3 days",
+        "label": "to close the books"
+      },
+      {
+        "value": "15%",
+        "label": "better forecast accuracy"
+      }
     ]
   },
   {
     "light": 2,
     "title": "Graduate Finance Analyst",
     "org": "Informa PLC, London",
-    "when": "2022 to 2023",
+    "when": "Aug 2022 to Aug 2023",
     "points": [
       "Standardized planning and performance reporting across business units",
       "Built <b>TM1</b> planning models and <b>Power BI</b> dashboards to track business unit performance"
@@ -40,7 +76,7 @@ export const career: Entry[] = [
     "light": 1,
     "title": "Finance Associate",
     "org": "Assembly Global (Stagwell), London",
-    "when": "2022",
+    "when": "Jan 2022 to Jul 2022",
     "points": [
       "Managed multi-entity balance sheet reconciliations, resolving intercompany discrepancies <b>ahead of audit</b>",
       "Consolidated trial balances into reporting packs and variance analysis for leadership reviews",
@@ -51,7 +87,7 @@ export const career: Entry[] = [
     "light": 0,
     "title": "Consulting Summer Intern",
     "org": "KPMG UK, London",
-    "when": "2021",
+    "when": "Jun 2021 to Aug 2021",
     "points": [
       "Delivered benchmarking, data analysis and market research that shaped <b>client transformation strategy</b>",
       "Supported business transformation, risk assessment and audit readiness work"
@@ -64,7 +100,7 @@ export const career: Entry[] = [
     "when": "2026 to 2027",
     "points": [
       "GPA <b>4.0</b>, Entrance Scholarship",
-      "Incoming Teaching Assistant, Fundamentals of Entrepreneurship, January 2027"
+      "Teaching Assistant, Fundamentals of Entrepreneurship, from January 2027"
     ],
     "study": true,
     "courses": [
