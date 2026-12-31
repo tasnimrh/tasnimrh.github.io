@@ -5,6 +5,12 @@ import prices from '../data/hospital-prices.json';
 const $=i=>document.getElementById(i),TAU=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const RE=[...$('roles').children];let ron=-1;
 if(!calm)document.querySelectorAll('[data-to]').forEach(b=>{const n=+b.dataset.to,t0=performance.now(),f=t=>{const k=clamp((t-t0)/1300,0,1);b.textContent=b.dataset.a+Math.round(n*(1-(1-k)**3))+b.dataset.z;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+// the headline types one line per field, holds it, deletes back to the shared words and types the next
+{const T=['Now I build the models that predict them.', 'Now I build the pipelines that deliver them.', 'Now I build the agents that act on them.', 'Now I advise the teams that rely on them.'],el=$('typed'),same=(a,b)=>{let i=0;while(i<a.length&&a[i]===b[i])i++;return a.lastIndexOf(' ',i-1)+1};let k=0,n=T[0].length,to=n,wait=2600;const put=()=>{el.innerHTML='<b>'+T[k].slice(0,n)+'</b><s>'+T[k].slice(n)+'</s>'};
+ const step=()=>{if(document.hidden||scrollY>innerHeight)return setTimeout(step,600);
+  if(n>to){n--;put();el.className='go';if(n===to){k=(k+1)%T.length;to=T[k].length;return setTimeout(step,260)}return setTimeout(step,24)}
+  if(n<to){n++;put();el.className='go';if(n===to){el.className='';return setTimeout(step,wait)}return setTimeout(step,46+Math.random()*34)}
+  to=same(T[k],T[(k+1)%T.length]);step()};if(!calm)setTimeout(step,wait)}
 $('quick').onclick=()=>$('dlg').showModal();$('close').onclick=()=>$('dlg').close();
 // ---- state shared by the page controls and the picture
 const S={sel:6,selA:6,inj:-99,filter:1,filterT:1,trace:-99,bud:.1};
