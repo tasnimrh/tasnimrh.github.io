@@ -253,13 +253,13 @@ h2,#top h2,.pop h2,dialog h2{font-size:var(--head)}
 @media(min-width:901px){#skills{padding:20px var(--pad) 0}}
 @media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
 /* the name: smaller and lighter than before, its first stroke on the same edge as the lines under it */
-:root{--name:min(9.6vw,42px)}
+:root{--name:min(10.6vw,46px)}
 #top h1{margin-left:-.022em;letter-spacing:-.005em;line-height:1.05}
 #top .say{gap:14px}
 #top .say .row{margin-top:10px}
-@media(min-width:901px){:root{--name:46px}}
-@media(min-width:1200px){:root{--name:54px}}
-@media(min-width:1700px){:root{--name:64px}}
+@media(min-width:901px){:root{--name:51px}}
+@media(min-width:1200px){:root{--name:60px}}
+@media(min-width:1700px){:root{--name:71px}}
 /* one even space between sections, at every size */
 @media(min-width:901px){.ch{min-height:0!important;scroll-margin-top:72px}
 .ch>div{position:static;min-height:0;padding:7svh 0!important}
