@@ -24,7 +24,8 @@ export const career: Entry[] = [
     "points": [
       "Owned month-end <b>P&amp;L and cash flow reporting</b> across multiple entities",
       "Partnered with the <b>CFO</b> on cost control and forecast accuracy",
-      "Built budgeting, forecasting and KPI tracking in <b>SAP and TM1</b>"
+      "Assessed <b>credit risk</b>: checked customers’ ability to pay, set credit limits and reviewed refunds",
+      "Engineered financial models for budgeting, forecasting and KPIs in <b>SAP and TM1</b>"
     ],
     "figures": [
       {
@@ -43,7 +44,7 @@ export const career: Entry[] = [
     "org": "Informa PLC, London",
     "when": "Sep 2023 to Apr 2024",
     "points": [
-      "Directed finance for an entire business unit through a leadership transition, within <b>13 months</b> of joining",
+      "Directed finance and <b>risk management</b> for an entire business unit through a leadership transition, within <b>13 months</b> of joining",
       "Closed P&amp;L, balance sheet and cash flow under IFRS, and enforced accrual, VAT and capex policy",
       "Built new budgets, <b>3-year strategic models</b> and incentive frameworks"
     ],
@@ -65,7 +66,7 @@ export const career: Entry[] = [
     "when": "Aug 2022 to Aug 2023",
     "points": [
       "Standardized planning and performance reporting across business units",
-      "Built <b>TM1</b> planning models and <b>Power BI</b> dashboards to track business unit performance"
+      "Built <b>TM1</b> financial models and <b>Power BI</b> dashboards for performance and risk management"
     ]
   },
   {
@@ -74,8 +75,8 @@ export const career: Entry[] = [
     "org": "Assembly Global (Stagwell), London",
     "when": "Jan 2022 to Jul 2022",
     "points": [
-      "Managed multi-entity balance sheet reconciliations, resolving intercompany discrepancies <b>ahead of audit</b>",
-      "Consolidated trial balances into reporting packs and variance analysis for leadership reviews",
+      "Managed risk and multi-entity balance sheet reconciliations in <b>Sage</b>, clearing discrepancies <b>ahead of audit</b>",
+      "Used <b>Refinitiv</b> alongside Sage; consolidated trial balances into reporting packs for leadership reviews",
       "Ran data quality checks across entities"
     ]
   },
@@ -86,7 +87,7 @@ export const career: Entry[] = [
     "when": "Jun 2021 to Aug 2021",
     "points": [
       "Delivered benchmarking, data analysis and market research that shaped <b>client transformation strategy</b>",
-      "Supported business transformation, risk assessment and audit readiness work"
+      "Assessed <b>market risk and liquidity risk</b> with consultants; supported business transformation and audit readiness"
     ]
   },
   {
